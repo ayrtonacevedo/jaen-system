@@ -20,12 +20,29 @@ personales.
 | Profesional | Días | Horario | Servicios |
 |---|---|---|---|
 | Fisioterapeuta 1 | Lunes y martes | 19:00–21:00 | Fisioterapia y presoterapia, en paralelo |
-| Fisioterapeuta 2 | Miércoles y jueves | Por definir | Por definir |
+| Fisioterapeuta 2 | Variable (normalmente miércoles y jueves) | Variable cada semana | Por definir |
 
 - Turnos de 15 minutos → Fisioterapeuta 1: 8 turnos por día y servicio, **32 por semana**
   (16 de fisio + 16 de presoterapia).
-- Profesionales, días, horarios, duración y servicios **son configurables** por el admin
-  (no van fijos en el código). Hay que prever excepciones (festivos, vacaciones).
+- Profesionales, días, horarios, duración y servicios **son configurables** (no van fijos
+  en el código).
+
+### Horarios: plantillas + franjas de cada semana
+
+- **Plantilla (horario habitual):** lo que se repite cada semana. Hoy solo la tiene el
+  Fisioterapeuta 1 (lunes y martes, 19:00–21:00, los dos servicios). La gestiona el admin.
+- **Franjas de la semana:** las franjas reales con fecha. Al abrir la semana, la app copia
+  las plantillas como franjas.
+- **Fisioterapeuta 2:** no tiene plantilla. Coordinación carga sus franjas a mano durante el
+  lunes o martes, cuando ya sabe cuántos jugadores quedan en espera o derivados.
+- **Festivos y cambios puntuales:** se editan o se quitan las franjas de esa semana. Si una
+  franja ya tiene citas, se marca como **cancelada** (con motivo): sus citas pasan a
+  CANCELADA y los jugadores vuelven a la espera.
+- Una franja por profesional, servicio y día. Cada franja define su duración de turno y
+  debe dividirse exacta en turnos. Los turnos se calculan siempre desde las franjas.
+- **Sesiones más largas:** por defecto una cita ocupa un turno, pero coordinación puede
+  ampliarla al asignar (2 turnos = 30 minutos, 3 = 45…). Ocupa turnos seguidos de la misma
+  franja y la base de datos impide que se solape con otra cita.
 
 ## Roles
 
@@ -132,6 +149,25 @@ Reglas:
   la lista. No hay consulta posterior por DNI.
 - **Duplicados:** se detectan por DNI/NIE y se marcan para coordinación.
 
+## Perfil del jugador
+
+Ficha interna del staff con el historial completo de cada jugador, en orden cronológico:
+todas sus solicitudes, las sesiones de cada una (profesional, fecha, asistencia) y la
+valoración del fisio de cada sesión.
+
+| Rol | Acceso |
+|---|---|
+| Admin | Todos los jugadores |
+| Coordinación | Todos los jugadores |
+| Entrenador/a | Solo los jugadores de su rama |
+| Equipo de fisioterapia | Todos los jugadores |
+| Jugador/a | No (sigue sin cuenta) |
+
+- No necesita tablas propias: se construye uniendo `players → requests → appointments →
+  assessments` (más adelante, con una vista SQL `player_history`).
+- Ayuda a detectar lesiones recurrentes y a que el Fisioterapeuta 2 vea qué hizo el
+  Fisioterapeuta 1 antes de una derivación.
+
 ## Panel de administrador
 
 Primera versión:
@@ -139,11 +175,11 @@ Primera versión:
 - **Inicio:** fase de la semana, contadores (solicitudes, ocupación, espera, derivados),
   alertas, listas enviadas por cada entrenador, lista final de cada fisio con el reparto por
   rama (% y número), espera y derivados.
-- **Configuración y usuarios:** profesionales y horarios, calendario del ciclo, excepciones,
+- **Configuración y usuarios:** profesionales y horarios habituales (plantillas), calendario del ciclo,
   pesos de prioridad, ramas y divisiones, plantilla del mensaje de WhatsApp, alta de staff y
   asignación de roles (incluida coordinación suplente).
-- **Jugadores:** ficha por DNI/NIE con historial de solicitudes, citas, asistencia y
-  valoraciones.
+- **Jugadores:** búsqueda por nombre o DNI/NIE y acceso al perfil del jugador (ver
+  "Perfil del jugador").
 - **Estadísticas:** % atendidos, en espera, derivados y no presentados, en total y por rama;
   lesiones más comunes por zona y rama; solicitudes por semana frente a capacidad; reparto
   de turnos por rama y por profesional; derivaciones según su tipo.

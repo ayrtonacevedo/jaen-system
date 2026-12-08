@@ -27,7 +27,7 @@ Costes, mantenimiento y presupuesto se presentarán por separado.
 ## Pendientes fuera del código
 
 - Aprobación de la directiva.
-- Horario y servicios del Fisioterapeuta 2.
+- Servicios del Fisioterapeuta 2 (su horario lo carga coordinación cada semana).
 - Pesos de la prioridad, con coordinación.
 - Texto de consentimiento y plazo de conservación de datos.
 

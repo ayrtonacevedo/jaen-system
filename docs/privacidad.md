@@ -16,8 +16,9 @@ responsable del tratamiento.
 
 | Dato | Jugador | Entrenador de su rama | Entrenador de la otra rama | Coordinación | Fisios | Admin |
 |---|---|---|---|---|---|---|
-| Solicitud (lesión, dolor, descripción) | Solo al enviarla | Sí | No | Sí | Sí, los de su agenda | Sí |
+| Solicitud (lesión, dolor, descripción) | Solo al enviarla | Sí | No | Sí | Sí, de todos los jugadores | Sí |
 | Valoración del fisio | No | Sí | No | Sí | Sí | Sí |
+| Perfil del jugador (historial completo) | No | Sí | No | Sí | Sí, de todos los jugadores | Sí |
 | Turno asignado | Sí (WhatsApp) | Sí | Sí (WhatsApp) | Sí | Sí | Sí |
 | Estadísticas agregadas | No | Por definir | Por definir | Por definir | No | Sí |
 
@@ -30,7 +31,8 @@ responsable del tratamiento.
 ## Pendiente
 
 - Texto de consentimiento del formulario. Debe indicar que acceden a los datos los
-  entrenadores de la rama, coordinación, el equipo de fisioterapia y el admin, y que el
-  entrenador ve la valoración del fisio.
+  entrenadores de la rama, coordinación, el equipo de fisioterapia y el admin, que el
+  entrenador ve la valoración del fisio y que el staff puede consultar el historial completo
+  del jugador (perfil del jugador).
 - Plazo de conservación de los datos y procedimiento de borrado.
 - Copias de seguridad (el plan gratuito de Supabase no las incluye).
