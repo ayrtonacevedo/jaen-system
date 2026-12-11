@@ -50,8 +50,11 @@ personales.
 |---|---|---|
 | Jugador/a | **No** | Rellena el formulario. Ve su turno en el mensaje del grupo de WhatsApp |
 | Entrenador/a (una por rama) | Sí | Revisa, valida, ordena y envía a coordinación las solicitudes de su rama. Ve la valoración del fisio de sus jugadores |
-| Coordinación | Sí | Reparte los turnos de las dos ramas. Tiene la última palabra. Deriva al Fisioterapeuta 2. Gestiona cancelaciones |
-| Coordinación suplente | Sí | Cubre a coordinación cuando no está |
+| Coordinación | Sí | Reparte los turnos de las dos ramas. Tiene la última palabra. Deriva al Fisioterapeuta 2. Gestiona cancelaciones. Puede hacer todo lo del entrenador en las dos ramas (validar y ordenar si el entrenador no llega a tiempo) |
+| Coordinación suplente | Sí | Mismos permisos que coordinación; puede actuar en cualquier momento |
+
+Cada persona del staff tiene **un solo rol**. Los permisos de coordinación incluyen los del
+entrenador en las dos ramas.
 | Fisioterapeutas | Sí | Ven su agenda con el motivo de cada cita, marcan asistencia y dejan su valoración |
 | Admin | Sí | Configura la app y supervisa. **No interviene** en solicitudes ni citas. Acceso completo de lectura, incluidos datos de salud |
 
@@ -62,7 +65,7 @@ Hay un único admin por ahora.
 | Fase | Qué pasa | Quién | Cómo termina |
 |---|---|---|---|
 | Abierta | El formulario acepta solicitudes (desde el domingo tras el partido) | Jugadores | Cierre automático el lunes al mediodía |
-| Revisión | Cada entrenador valida y ordena las de su rama | Entrenadores | Botón "Enviar a coordinación". Si no llega a tiempo, coordinación sigue con el orden sugerido |
+| Revisión | Cada entrenador valida y ordena las de su rama | Entrenadores | Botón "Enviar a coordinación". Si no llega a tiempo, coordinación valida y ordena esa rama ella misma, o sigue con el orden sugerido |
 | Asignación | Coordinación reparte los turnos de lunes y martes | Coordinación | Botón "Publicar" |
 | Publicada | Mensaje de WhatsApp generado, agenda del fisio activa, derivaciones al Fisioterapeuta 2 | Coordinación, fisios | Fin de semana |
 | Cerrada | Queda en el archivo de semanas | — | — |
@@ -147,7 +150,7 @@ Reglas:
   app sugiere el primero de la espera que encaje en ese turno.
 - Al enviar el formulario, el jugador ve una confirmación con la fecha en que se publicará
   la lista. No hay consulta posterior por DNI.
-- **Duplicados:** se detectan por DNI/NIE y se marcan para coordinación.
+- **Duplicados:** se detectan por documento y se marcan para coordinación.
 
 ## Perfil del jugador
 
@@ -178,7 +181,7 @@ Primera versión:
 - **Configuración y usuarios:** profesionales y horarios habituales (plantillas), calendario del ciclo,
   pesos de prioridad, ramas y divisiones, plantilla del mensaje de WhatsApp, alta de staff y
   asignación de roles (incluida coordinación suplente).
-- **Jugadores:** búsqueda por nombre o DNI/NIE y acceso al perfil del jugador (ver
+- **Jugadores:** búsqueda por nombre o documento y acceso al perfil del jugador (ver
   "Perfil del jugador").
 - **Estadísticas:** % atendidos, en espera, derivados y no presentados, en total y por rama;
   lesiones más comunes por zona y rama; solicitudes por semana frente a capacidad; reparto
@@ -191,7 +194,7 @@ Definición en estadísticas: "atendido" incluye a los derivados al Fisioterapeu
 
 ## Formulario del jugador (pendiente de especificar)
 
-Campos previstos: nombre y apellidos, DNI/NIE, rama y división, tipo de cita (fisio,
+Campos previstos: nombre y apellidos, documento (DNI español, DNI argentino o pasaporte), rama y división, tipo de cita (fisio,
 presoterapia o cualquiera), **zona del cuerpo elegida de una lista** (necesario para las
 estadísticas), descripción, cómo ocurrió, desde cuándo, intensidad del dolor (1–10),
 minutos jugados en el último partido, si le impide entrenar o jugar, disponibilidad lunes
