@@ -52,11 +52,11 @@ personales.
 | Entrenador/a (una por rama) | Sí | Revisa, valida, ordena y envía a coordinación las solicitudes de su rama. Ve la valoración del fisio de sus jugadores |
 | Coordinación | Sí | Reparte los turnos de las dos ramas. Tiene la última palabra. Deriva al Fisioterapeuta 2. Gestiona cancelaciones. Puede hacer todo lo del entrenador en las dos ramas (validar y ordenar si el entrenador no llega a tiempo) |
 | Coordinación suplente | Sí | Mismos permisos que coordinación; puede actuar en cualquier momento |
+| Fisioterapeutas | Sí | Ven su agenda con el motivo de cada cita, marcan asistencia y dejan su valoración |
+| Admin | Sí | Configura la app y supervisa. **No interviene** en solicitudes ni citas. Acceso completo de lectura, incluidos datos de salud |
 
 Cada persona del staff tiene **un solo rol**. Los permisos de coordinación incluyen los del
 entrenador en las dos ramas.
-| Fisioterapeutas | Sí | Ven su agenda con el motivo de cada cita, marcan asistencia y dejan su valoración |
-| Admin | Sí | Configura la app y supervisa. **No interviene** en solicitudes ni citas. Acceso completo de lectura, incluidos datos de salud |
 
 Hay un único admin por ahora.
 
@@ -64,13 +64,15 @@ Hay un único admin por ahora.
 
 | Fase | Qué pasa | Quién | Cómo termina |
 |---|---|---|---|
-| Abierta | El formulario acepta solicitudes (desde el domingo tras el partido) | Jugadores | Cierre automático el lunes al mediodía |
-| Revisión | Cada entrenador valida y ordena las de su rama | Entrenadores | Botón "Enviar a coordinación". Si no llega a tiempo, coordinación valida y ordena esa rama ella misma, o sigue con el orden sugerido |
-| Asignación | Coordinación reparte los turnos de lunes y martes | Coordinación | Botón "Publicar" |
-| Publicada | Mensaje de WhatsApp generado, agenda del fisio activa, derivaciones al Fisioterapeuta 2 | Coordinación, fisios | Fin de semana |
+| Abierta | Se abre **sola el domingo a las 00:00** (se crea la semana y se generan las franjas de las plantillas). El formulario acepta solicitudes | Jugadores | Cierre automático el lunes a las 12:00 |
+| Revisión | Empieza sola al cerrar el formulario. Cada entrenador valida y ordena las de su rama | Entrenadores | Botón "Enviar a coordinación". **Sin plazo fijo**: coordinación decide cuándo deja de esperar |
+| Asignación | Coordinación reparte los turnos de lunes y martes | Coordinación | Empieza con el botón "Empezar reparto" (las ramas que no enviaron su lista las valida y ordena coordinación, o sigue el orden sugerido). Termina con el botón "Publicar" |
+| Publicada | Mensaje de WhatsApp generado, agenda del fisio activa, derivaciones al Fisioterapeuta 2 | Coordinación, fisios | Se cierra sola al abrirse la semana siguiente |
 | Cerrada | Queda en el archivo de semanas | — | — |
 
-Los horarios exactos de apertura, cierre y plazos son configurables.
+- Coordinación puede **saltarse una semana** (sin partido, vacaciones): esa semana no se abre.
+- Horarios en hora de España (Europe/Madrid). Los horarios de apertura y cierre son
+  configurables.
 
 ## Estados de una solicitud
 
