@@ -194,13 +194,71 @@ Primera versión:
 
 Definición en estadísticas: "atendido" incluye a los derivados al Fisioterapeuta 2.
 
-## Formulario del jugador (pendiente de especificar)
+## Formulario del jugador
 
-Campos previstos: nombre y apellidos, documento (DNI español, DNI argentino o pasaporte), rama y división, tipo de cita (fisio,
-presoterapia o cualquiera), **zona del cuerpo elegida de una lista** (necesario para las
-estadísticas), descripción, cómo ocurrió, desde cuándo, intensidad del dolor (1–10),
-minutos jugados en el último partido, si le impide entrenar o jugar, disponibilidad lunes
-y martes por franja, si podría ir miércoles o jueves, y consentimiento de datos.
+Público, sin cuenta. Solo acepta solicitudes con la semana abierta; fuera de plazo se
+guardan como tardías. Entre paréntesis, el código que se guarda en la base de datos.
+
+### 1. Quién es (todo obligatorio)
+
+- Nombre y apellidos (por separado).
+- Tipo de documento: DNI español (`dni_es`), DNI argentino (`dni_ar`) o pasaporte
+  (`passport`), y número. La app lo guarda en mayúsculas, sin puntos, espacios ni guiones.
+  Aviso: "usa siempre el mismo documento".
+- Rama y división. Si elige Femenino, la división se selecciona sola.
+- Estos datos se piden siempre, aunque el jugador ya exista: el formulario es público y no debe
+  revelar quién está registrado. Al jugador se lo identifica por su documento.
+- Casilla "Recordar mis datos en este dispositivo": guarda solo los datos de este bloque en el
+  navegador del jugador, nunca los de salud.
+- La letra del DNI español se comprueba para detectar errores al escribirlo.
+
+### 2. Qué pide (obligatorio)
+
+Fisioterapia (`physio`), presoterapia (`pressotherapy`) o cualquiera (sin servicio: decide
+coordinación).
+
+### 3. La molestia
+
+| Pregunta | Respuestas | Cuándo |
+|---|---|---|
+| Zona del cuerpo | Lista de abajo | Siempre, obligatoria |
+| Lado | Izquierdo (`left`), derecho (`right`), ambos (`both`) | Solo zonas con lado |
+| Descripción | Texto libre | Obligatoria si pide fisio o cualquiera; opcional en presoterapia |
+| ¿Cómo ocurrió? | Golpe o contacto (`contact`), sin contacto: sprint, cambio de dirección, salto (`non_contact`), sobrecarga o cansancio (`overuse`), no lo sé (`unknown`) | Fisio o cualquiera |
+| ¿Desde cuándo? | En el último partido (`last_match`), esta semana (`this_week`), 1–2 semanas (`one_two_weeks`), más de 2 semanas (`over_two_weeks`), molestia antigua (`chronic`) | Fisio o cualquiera |
+| Dolor | 0 a 10 | Fisio o cualquiera |
+| ¿Te impide entrenar o jugar? | No me limita (`none`), entreno con molestias (`trains_with_pain`), no puedo entrenar al 100 % (`limited_training`), no puedo jugar (`cannot_play`) | Fisio o cualquiera |
+| Minutos en el último partido | No jugué (`none`), menos de 20 (`under_20`), 20–40 (`20_40`), 40–60 (`40_60`), más de 60 (`over_60`) | Fisio o cualquiera |
+
+Si pide solo presoterapia, la versión es corta: zona, lado y un comentario opcional.
+
+**Zonas del cuerpo** (las marcadas con * no preguntan el lado):
+
+| Zona | Código | Zona | Código |
+|---|---|---|---|
+| Cabeza / cara * | `head` | Cadera / ingle | `hip_groin` |
+| Cuello / cervicales * | `neck` | Glúteo | `glute` |
+| Hombro | `shoulder` | Muslo anterior (cuádriceps) | `quadriceps` |
+| Brazo / codo | `arm_elbow` | Muslo posterior (isquiotibiales) | `hamstring` |
+| Muñeca / mano / dedos | `wrist_hand` | Rodilla | `knee` |
+| Pecho / costillas * | `chest_ribs` | Pierna / gemelo | `calf` |
+| Espalda alta / dorsal * | `upper_back` | Tobillo | `ankle` |
+| Zona lumbar * | `lower_back` | Pie | `foot` |
+| Abdomen * | `abdomen` | Otra * (se explica en la descripción) | `other` |
+
+### 4. Cuándo puede (obligatorio)
+
+- **Lunes y martes, en bloques de 30 minutos** (19:00, 19:30, 20:00, 20:30). Los bloques se
+  calculan a partir de las franjas de esa semana. Al menos un bloque.
+- **¿Podrías ir miércoles o jueves?** Sí / No (para una posible derivación al
+  Fisioterapeuta 2).
+
+### 5. Consentimiento (obligatorio)
+
+Casilla de aceptación del texto de consentimiento (pendiente de redactar, ver
+[privacidad.md](privacidad.md)). Se guarda la fecha y hora en que se aceptó.
+
+Al enviar: confirmación con la fecha en que se publicará la lista.
 
 ## Ideas para más adelante
 
