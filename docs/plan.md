@@ -5,12 +5,12 @@ Cada etapa termina con algo funcionando y entendido antes de pasar a la siguient
 | Etapa | Objetivo | Estado |
 |---|---|---|
 | 0. Diseño | Problema, roles, flujo, panel, stack y presentación de la idea | Hecho |
-| 1. Preparación | Git y GitHub, proyecto Next.js, proyecto de Supabase en la nube (UE), primer despliegue en Vercel | En curso |
-| 2. Modelo de datos | Tablas, relaciones, estados y políticas RLS | Pendiente |
-| 3. Formulario del jugador | Especificar preguntas y construir el formulario público | Pendiente |
+| 1. Preparación | Git y GitHub, proyecto Next.js, proyecto de Supabase en la nube (UE), primer despliegue en Vercel | Hecho |
+| 2. Modelo de datos | Tablas, relaciones, estados y políticas RLS | Hecho |
+| 3. Formulario del jugador | Construir el formulario público (preguntas ya especificadas en [producto.md](producto.md)) | En curso |
 | 4. Login y roles | Enlace mágico, invitaciones, roles y ramas | Pendiente |
 | 5. Panel del entrenador | Lista, prioridad sugerida, reordenar y enviar | Pendiente |
-| 6. Panel de coordinación | Parrilla, propuesta automática, espera, derivaciones, mensaje de WhatsApp | Pendiente |
+| 6. Panel de coordinación | Parrilla, propuesta automática, espera, derivaciones, mensaje de WhatsApp y lista pública en vivo | Pendiente |
 | 7. Fisioterapeutas | Agenda, asistencia y valoración | Pendiente |
 | 8. Panel de admin | Inicio, configuración, jugadores, estadísticas y archivo | Pendiente |
 | 9. Piloto | Uso real con WhatsApp como respaldo (tras la aprobación de la directiva) | Pendiente |
