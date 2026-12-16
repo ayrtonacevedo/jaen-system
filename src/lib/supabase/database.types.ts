@@ -833,6 +833,14 @@ export type Database = {
       }
     }
     Functions: {
+      get_form_week: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          is_late: boolean
+          slots: string[]
+          start_date: string
+        }[]
+      }
       get_public_schedule: {
         Args: { p_token: string }
         Returns: {
