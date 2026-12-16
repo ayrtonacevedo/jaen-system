@@ -152,6 +152,11 @@ Reglas:
   app sugiere el primero de la espera que encaje en ese turno.
 - Al enviar el formulario, el jugador ve una confirmación con la fecha en que se publicará
   la lista. No hay consulta posterior por DNI.
+- **Lista pública en vivo:** el mensaje de WhatsApp incluye un enlace a una página con la lista
+  siempre actualizada. El enlace es nuevo cada semana, solo funciona con la semana publicada y
+  deja de funcionar al cerrarse. Muestra nombre e inicial del apellido ("Juan P.", con la
+  división si hay dos iguales), día, hora y tipo de cita. No aparece en buscadores.
+- La página no envía avisos: si un cambio afecta a un jugador, coordinación le avisa.
 - **Duplicados:** se detectan por documento y se marcan para coordinación.
 
 ## Perfil del jugador

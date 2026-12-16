@@ -10,6 +10,8 @@ responsable del tratamiento.
 - **Datos en la UE:** proyecto de Supabase en una región europea.
 - **Sin datos de salud fuera de la app:** WhatsApp solo recibe nombre, día, hora y tipo de
   cita.
+- **Lista pública de citas:** accesible solo con el enlace secreto de la semana; muestra nombre e
+  inicial, día, hora y tipo de cita, nunca datos de la lesión.
 - **Sin datos reales** hasta la aprobación de la directiva.
 
 ## Quién ve qué
@@ -33,6 +35,7 @@ responsable del tratamiento.
 - Texto de consentimiento del formulario. Debe indicar que acceden a los datos los
   entrenadores de la rama, coordinación, el equipo de fisioterapia y el admin, que el
   entrenador ve la valoración del fisio y que el staff puede consultar el historial completo
-  del jugador (perfil del jugador).
+  del jugador (perfil del jugador). También que su cita aparece en el grupo de WhatsApp y en la
+  lista pública de la semana.
 - Plazo de conservación de los datos y procedimiento de borrado.
 - Copias de seguridad (el plan gratuito de Supabase no las incluye).
