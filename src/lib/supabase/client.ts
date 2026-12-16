@@ -1,4 +1,5 @@
 // client.ts
+import type { Database } from "./database.types";
 // Cliente de Supabase para el NAVEGADOR.
 // Úsalo en Client Components (los archivos que empiezan con "use client").
 // Para Server Components y Server Actions usaremos server.ts (el próximo paso).
@@ -17,5 +18,5 @@ import { supabasePublishableKey, supabaseUrl } from "./env";
 // (En el navegador, @supabase/ssr reutiliza internamente la misma instancia,
 // así que llamarla varias veces no crea conexiones de más.)
 export function createClient() {
-  return createBrowserClient(supabaseUrl, supabasePublishableKey);
+  return createBrowserClient<Database>(supabaseUrl, supabasePublishableKey);
 }

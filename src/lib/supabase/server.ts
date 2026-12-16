@@ -1,4 +1,5 @@
 // server.ts
+import type { Database } from "./database.types";
 // Cliente de Supabase para el SERVIDOR.
 // Úsalo en Server Components, Server Actions y Route Handlers.
 // IMPORTANTE: crea un cliente nuevo en cada petición (no lo guardes en una variable global),
@@ -18,7 +19,7 @@ import { supabasePublishableKey, supabaseUrl } from "./env";
 export async function createClient() {
   const cookieStore = await cookies();
 
-  return createServerClient(supabaseUrl, supabasePublishableKey, {
+  return createServerClient<Database>(supabaseUrl, supabasePublishableKey, {
     // Le explicamos a Supabase cómo acceder a las cookies en Next.js.
     cookies: {
       // getAll: Supabase lo llama para leer la sesión del usuario.
